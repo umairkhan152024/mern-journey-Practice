@@ -1,5 +1,7 @@
 // ============================================
 // FILE: app/doctors/page.js
+// PURPOSE: Lists sample doctors (hardcoded array for practice).
+// Each card links to /doctors/<id>, handled by [id]/page.js.
 // ============================================
 
 import Link from "next/link";

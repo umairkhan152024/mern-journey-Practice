@@ -1,3 +1,11 @@
+// ============================================
+// FILE: models/Appointment.js
+// PURPOSE: Mongoose schema for a patient appointment.
+// Used by app/api/appointments/route.js to save and read bookings.
+// `mongoose.models.Appointment ||` stops Next.js from re-creating
+// the model on hot reload (which would throw an error).
+// ============================================
+
 import mongoose from "mongoose";
 
 const AppointmentSchema = new mongoose.Schema({

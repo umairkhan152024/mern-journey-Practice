@@ -1,5 +1,7 @@
 // ============================================
 // FILE: app/doctors/[id]/page.js
+// PURPOSE: Dynamic route - [id] in the folder name becomes a URL
+// parameter, so /doctors/2 shows the doctor with id 2.
 // ============================================
 
 import Link from "next/link";

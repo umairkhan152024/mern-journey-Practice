@@ -1,5 +1,7 @@
 // ============================================
 // FILE: src/favoritesSlice.js
+// PURPOSE: Redux Toolkit slice for favourite doctors.
+// Actions: addFavorite(doctor), removeFavorite(id).
 // ============================================
 
 import { createSlice } from "@reduxjs/toolkit";

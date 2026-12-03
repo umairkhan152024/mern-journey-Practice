@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Clinic App (Next.js practice)
 
-## Getting Started
+A practice clinic website used to learn the Next.js App Router.
 
-First, run the development server:
+## What it shows
+
+| Route | File | Concept |
+|-------|------|---------|
+| `/` | `app/page.js` | Server Component homepage |
+| `/about` | `app/about/page.js` | File-based routing |
+| `/doctors` | `app/doctors/page.js` | List page with links |
+| `/doctors/[id]` | `app/doctors/[id]/page.js` | Dynamic route |
+| `/booking` | `app/booking/page.js` | Client Component form (`useState`) |
+| `/admin` | `app/admin/page.js` | Client-side dashboard listing appointments |
+| `/api/appointments` | `app/api/appointments/route.js` | API route: save and list appointments in MongoDB |
+
+Supporting files: `lib/mongodb.js` (cached Mongoose connection), `models/Appointment.js` (schema).
+
+## Run
 
 ```bash
+npm install
+# create .env.local with:  MONGODB_URI=<your MongoDB connection string>
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Practice-only note
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The admin page uses a hardcoded password checked in the browser. This is for local learning only. A real app should verify users on the server, store hashed passwords and keep secrets in environment variables.

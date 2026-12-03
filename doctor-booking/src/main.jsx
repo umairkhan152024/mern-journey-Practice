@@ -1,5 +1,9 @@
 // ============================================
 // FILE: src/main.jsx
+// PURPOSE: App entry point. Wraps <App /> with the Redux
+// <Provider> so every component can read favorites from store.js.
+// Note: App.jsx uses React Query (useQuery), which also needs a
+// <QueryClientProvider> here; it is not added yet.
 // ============================================
 
 import { StrictMode } from "react";

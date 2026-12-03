@@ -1,16 +1,31 @@
-# React + Vite
+# Doctor Booking (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React practice app that lists doctors and lets you mark favourites.
 
-Currently, two official plugins are available:
+## Features in the code
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Fetches a user list from `https://jsonplaceholder.typicode.com/users` with **TanStack React Query** and shows it as doctor cards (with loading and error states)
+- **Redux Toolkit** slice for favourites: add and remove, with a favourites counter
+- Earlier lesson components kept for reference: `DoctorCard`, `DoctorList` (search by name), `AppointmentCounter` (`useState` counter)
 
-## React Compiler
+## Known gap
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+`App.jsx` calls `useQuery`, but `main.jsx` does not yet wrap the app in a `QueryClientProvider`, so the data fetch needs that provider added before it works.
 
-## Expanding the ESLint configuration
+## Run
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+## Structure
+
+```
+src/
+  main.jsx            entry: Redux Provider
+  App.jsx             data fetching + favourites UI
+  store.js            Redux store
+  favoritesSlice.js   favourites reducer and actions
+  components/         lesson components
+```

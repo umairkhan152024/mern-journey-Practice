@@ -58,8 +58,10 @@ export default function AdminPage() {
   function handleLogin(e) {
     e.preventDefault();
 
-    // simple hardcoded password for now
-    // in real app → check against database
+    // PRACTICE ONLY: hardcoded password for local learning.
+    // It runs in the browser, so anyone can read it in the JS bundle.
+    // In a real app: verify on the server (API route + hashed password
+    // in the database, secrets in environment variables).
     if (password === "admin123") {
       setIsLoggedIn(true);
       setError("");

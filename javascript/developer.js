@@ -1,3 +1,9 @@
+// ============================================
+// FILE: javascript/developer.js
+// PURPOSE: Practice with ES modules - exports one sample object
+// (default export) that script.js imports.
+// ============================================
+
 const developer = {
   devName: "Umair Khan",
   city: "Hong Kong",

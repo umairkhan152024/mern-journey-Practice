@@ -1,3 +1,11 @@
+// ============================================
+// FILE: github-explorer/script.js
+// PURPOSE: Search any GitHub username and show the public profile.
+// FLOW: read input -> fetch https://api.github.com/users/<name>
+//       -> fill the profile card, or show the error box.
+// HOW TO RUN: open index.html in a browser (no install needed).
+// ============================================
+
 const searchInput = document.querySelector("#searchInput");
 const searchBtn = document.querySelector("#searchBtn");
 const profile = document.querySelector("#profile");
