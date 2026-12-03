@@ -8,9 +8,9 @@ React practice app that lists doctors and lets you mark favourites.
 - **Redux Toolkit** slice for favourites: add and remove, with a favourites counter
 - Earlier lesson components kept for reference: `DoctorCard`, `DoctorList` (search by name), `AppointmentCounter` (`useState` counter)
 
-## Known gap
+## Data fetching
 
-`App.jsx` calls `useQuery`, but `main.jsx` does not yet wrap the app in a `QueryClientProvider`, so the data fetch needs that provider added before it works.
+`main.jsx` wraps the app in a React Query `QueryClientProvider`, so `useQuery` in `App.jsx` can fetch and cache data.
 
 ## Run
 

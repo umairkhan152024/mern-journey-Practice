@@ -1,7 +1,7 @@
 // Lesson 4: object shapes defined inline
 let developer: { name: string; age: number; isFounder: boolean } = {
   name: "Umair",
-  age: 32,
+  age: 28,
   isFounder: true,
 };
 

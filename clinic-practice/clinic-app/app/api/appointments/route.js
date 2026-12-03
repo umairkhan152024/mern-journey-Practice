@@ -7,6 +7,7 @@
 // ============================================
 import connectDB from "@/lib/mongodb";
 import Appointment from "@/models/Appointment";
+import { isAdmin } from "@/lib/adminAuth";
 
 // =============================================
 // POST — save new appointment to MongoDB
@@ -55,7 +56,11 @@ export async function POST(request) {
 // =============================================
 // GET — fetch all appointments from MongoDB
 // =============================================
-export async function GET() {
+export async function GET(request) {
+  // Patient data is private: only a logged-in admin may read it
+  if (!isAdmin(request)) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
   try {
     // connect to MongoDB
     await connectDB();

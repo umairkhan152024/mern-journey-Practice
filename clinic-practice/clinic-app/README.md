@@ -20,7 +20,9 @@ Supporting files: `lib/mongodb.js` (cached Mongoose connection), `models/Appoint
 
 ```bash
 npm install
-# create .env.local with:  MONGODB_URI=<your MongoDB connection string>
+# create .env.local with:
+#   MONGODB_URI=<your MongoDB connection string>
+#   ADMIN_PASSWORD=<choose a strong password>   (checked on the server only)
 npm run dev
 ```
 

@@ -2,9 +2,9 @@
   "name": "basics",
   "version": "1.0.0",
   "description": "",
-  "main": "lesson1.js",
+  "main": "lesson10.js",
   "scripts": {
-    "start": "node lesson1.js",
+    "start": "node lesson10.js",
     "dev": "nodemon lesson1.js"
   },
   "keywords": [],

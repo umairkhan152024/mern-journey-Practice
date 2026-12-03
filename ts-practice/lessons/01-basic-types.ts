@@ -1,6 +1,6 @@
 // Lesson 1: basic types with explicit annotations
 let userName: string = "Umair";
-let age: number = 32;
+let age: number = 28;
 let isFounder: boolean = true;
 
 console.log(userName, age, isFounder);

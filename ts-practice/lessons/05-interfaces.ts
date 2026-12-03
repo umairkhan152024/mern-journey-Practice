@@ -5,7 +5,7 @@ interface Developer {
   isFounder: boolean;
 }
 
-let dev1: Developer = { name: "Umair", age: 32, isFounder: true };
+let dev1: Developer = { name: "Umair", age: 28, isFounder: true };
 let dev2: Developer = { name: "Ali", age: 28, isFounder: false };
 
 console.log(dev1.name, dev2.name);

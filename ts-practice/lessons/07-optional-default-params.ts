@@ -25,7 +25,7 @@ console.log(welcome("Umair"));
 console.log(welcome("Umair", "Dr."));
 console.log(calculatePrice(100));
 console.log(calculatePrice(100, 0.2));
-console.log(createUser("Umair", 32));
+console.log(createUser("Umair", 28));
 console.log(createUser("Ali"));
 
 // Mini-test 1 (deliberate error, commented out): wrong type for optional parameter

@@ -6,7 +6,7 @@
 
 const developer = {
   devName: "Umair Khan",
-  city: "Hong Kong",
+  city: "Sample City",
   skills: ["HTML", "CSS", "JavaScript", "React", "Node.js"],
 };
 

@@ -7,8 +7,8 @@
 // → useState (password check, appointments)
 // → useEffect (fetch appointments on load)
 //
-// In a real app this would have
-// proper authentication
+// Login is checked on the SERVER (app/api/admin/login)
+// and kept in an httpOnly cookie. Set ADMIN_PASSWORD in .env.local
 // ============================================
 
 "use client";
@@ -16,7 +16,7 @@
 import { useState, useEffect } from "react";
 
 export default function AdminPage() {
-  // simple password protection
+  // login state (the real check happens on the server)
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -39,8 +39,12 @@ export default function AdminPage() {
       setIsLoading(true);
       try {
         const response = await fetch("/api/appointments");
+        if (response.status === 401) {
+          setIsLoggedIn(false);
+          return;
+        }
         const data = await response.json();
-        setAppointments(data);
+        setAppointments(Array.isArray(data) ? data : []);
       } catch (err) {
         console.log("Error fetching appointments:", err);
       }
@@ -53,18 +57,20 @@ export default function AdminPage() {
   // when user logs in → fetch starts
 
   // =============================================
-  // handleLogin — simple password check
+  // handleLogin — asks the server to check the password
   // =============================================
-  function handleLogin(e) {
+  async function handleLogin(e) {
     e.preventDefault();
-
-    // PRACTICE ONLY: hardcoded password for local learning.
-    // It runs in the browser, so anyone can read it in the JS bundle.
-    // In a real app: verify on the server (API route + hashed password
-    // in the database, secrets in environment variables).
-    if (password === "admin123") {
+    // Send the password to the server; it is never checked in the browser
+    const res = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+    if (res.ok) {
       setIsLoggedIn(true);
       setError("");
+      setPassword("");
     } else {
       setError("Wrong password");
     }
@@ -133,9 +139,6 @@ export default function AdminPage() {
           </button>
         </form>
 
-        <p style={{ color: "#888", fontSize: "12px", marginTop: "8px" }}>
-          Hint: admin123
-        </p>
       </div>
     );
   }
@@ -156,7 +159,7 @@ export default function AdminPage() {
         <h1 style={{ color: "#1a1a2e", margin: 0 }}>Admin Dashboard</h1>
 
         <button
-          onClick={() => setIsLoggedIn(false)}
+          onClick={async () => { await fetch("/api/admin/login", { method: "DELETE" }); setIsLoggedIn(false); }}
           style={{
             backgroundColor: "white",
             color: "#1a1a2e",

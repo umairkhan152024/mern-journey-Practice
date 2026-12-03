@@ -34,4 +34,4 @@ MONGODB_URI=mongodb://localhost:27017/<db-name>
 PORT=3000
 ```
 
-Note: `npm start` in `package.json` points to `lesson1.js`, which is not in this folder; run a lesson file directly with `node` as shown above.
+`npm start` runs `lesson10.js`; run any other lesson directly with `node` as shown above.
