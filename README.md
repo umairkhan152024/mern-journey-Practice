@@ -48,4 +48,6 @@ Secrets are never committed (`.env` and `.env.local` are git-ignored). Create th
 ## Author
 
 Umair Khan, Full Stack MERN Developer, founder of ZENOVA Digital Solutions.
-GitHub: [umairkhan152024](https://github.com/umairkhan152024)
+- GitHub: [umairkhan152024](https://github.com/umairkhan152024)
+- LinkedIn: [umair-k-943b333b4](https://www.linkedin.com/in/umair-k-943b333b4)
+- Email: umairkhan152024@gmail.com
