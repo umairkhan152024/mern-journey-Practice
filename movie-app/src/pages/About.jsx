@@ -22,8 +22,7 @@ function About() {
       {/* Contact Info Card */}
       <div className="bg-gray-800 rounded-xl p-6">
         <p className="text-gray-400 mb-2">📍 Blue Area, Islamabad</p>
-        <p className="text-gray-400 mb-2">📞 +92 334 739 3393</p>
-        <p className="text-gray-400">✉️ zenova.solutions@gmail.com</p>
+        <p className="text-gray-400">✉️ umairkhan152024@gmail.com</p>
       </div>
     </div>
   );
