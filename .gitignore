@@ -1,1 +1,20 @@
 test.txt
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+.next/
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Editor, OS and AI tool files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
